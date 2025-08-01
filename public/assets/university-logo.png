@@ -1,0 +1,6 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#1e40af" rx="10"/>
+  <polygon points="100,40 70,80 130,80" fill="white"/>
+  <rect x="85" y="80" width="30" height="40" fill="white"/>
+  <text x="100" y="150" text-anchor="middle" fill="white" font-size="16" font-family="Arial" font-weight="bold">UNIVERSITY</text>
+</svg> 
