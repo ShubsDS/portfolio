@@ -21,6 +21,7 @@ const Navbar = () => {
     width: 0,
     left: 0,
   });
+  const [isDarkBackground, setIsDarkBackground] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,6 +34,9 @@ const Navbar = () => {
           const { offsetTop, offsetHeight } = element;
           if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
             setActiveSection(section);
+            // Set background type based on section
+            const lightBackgroundSections = ['projects', 'skills', 'experience', 'education'];
+            setIsDarkBackground(!lightBackgroundSections.includes(section));
             break;
           }
         }
@@ -107,12 +111,12 @@ const Navbar = () => {
 
   return (
     <div className="fixed top-6 left-0 right-0 z-50 flex justify-center">
-      <motion.nav 
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3 }}
-      >
-        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-full px-2 py-2 shadow-lg">
+      <nav>
+        <div className={`backdrop-blur-xl rounded-full px-2 py-2 shadow-lg ${
+          isDarkBackground 
+            ? 'bg-white/10 border border-white/20' 
+            : 'bg-gray-900/90 border border-gray-700/50'
+        }`}>
           <ul 
             ref={navRef}
             className="flex items-center relative"
@@ -120,7 +124,9 @@ const Navbar = () => {
           >
             {/* Animated background indicator */}
             <motion.div
-              className="absolute bg-blue-500/80 rounded-full h-10"
+              className={`absolute rounded-full h-10 ${
+                isDarkBackground ? 'bg-blue-500/80' : 'bg-blue-600/90'
+              }`}
               animate={{
                 width: indicatorStyle.width,
                 x: indicatorStyle.left,
@@ -142,7 +148,9 @@ const Navbar = () => {
                     px-6 py-2 text-sm font-medium transition-colors duration-200 rounded-full relative
                     ${activeSection === item.href.substring(1) 
                       ? 'text-white' 
-                      : 'text-gray-300 hover:text-white'
+                      : isDarkBackground 
+                        ? 'text-gray-300 hover:text-white'
+                        : 'text-gray-200 hover:text-white'
                     }
                   `}
                   aria-label={`Navigate to ${item.label}`}
@@ -153,7 +161,7 @@ const Navbar = () => {
             ))}
           </ul>
         </div>
-      </motion.nav>
+      </nav>
     </div>
   );
 };

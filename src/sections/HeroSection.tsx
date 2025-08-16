@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+// Removed framer-motion to eliminate initial loading animations
 import { Github, Linkedin } from 'lucide-react';
 import Particles, { initParticlesEngine } from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
@@ -32,7 +32,7 @@ const HeroSection = () => {
         enable: false,
         zIndex: 0,
       },
-      fpsLimit: 120,
+      fpsLimit: 60, // Reduced from 120 for better performance
       interactivity: {
         events: {
           onClick: {
@@ -45,9 +45,9 @@ const HeroSection = () => {
         },
         modes: {
           grab: {
-            distance: 140,
+            distance: 100, // Reduced from 140
             links: {
-              opacity: 0.8,
+              opacity: 0.6, // Reduced from 0.8
             },
           },
         },
@@ -58,9 +58,9 @@ const HeroSection = () => {
         },
         links: {
           color: "#475569",
-          distance: 120,
+          distance: 100, // Reduced from 120
           enable: true,
-          opacity: 0.4,
+          opacity: 0.3, // Reduced from 0.4
           width: 1,
         },
         move: {
@@ -70,14 +70,14 @@ const HeroSection = () => {
             default: "bounce",
           },
           random: false,
-          speed: 0.5,
+          speed: 0.3, // Reduced from 0.5
           straight: false,
         },
         number: {
           density: {
             enable: true,
           },
-          value: 180,
+          value: 80, // Reduced from 180 - major performance improvement
         },
         opacity: {
           value: 0.5,
@@ -130,43 +130,24 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="space-y-8"
-        >
+        <div className="space-y-8">
           {/* Portrait Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <div>
             <img
               src="/assets/portrait.svg"
               alt="Shubhrangshu Debsarkar portrait"
               className="rounded-full w-32 h-32 mx-auto object-cover border-4 border-blue-500/30 shadow-2xl"
             />
-          </motion.div>
+          </div>
 
           {/* Intro Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight"
-          >
+          <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
             Hello, I'm{' '}
             <span className="text-blue-400">Shubhrangshu Debsarkar</span>.
-          </motion.h1>
+          </h1>
 
           {/* Intro Paragraph */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-8 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-gray-300"
-          >
+          <p className="mt-8 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-gray-300">
             I'm a software engineer at{' '}
             <a 
               href="https://www.humanforce.com" 
@@ -177,44 +158,34 @@ const HeroSection = () => {
               Humanforce
             </a>
             {' '}in the platform team. I build and maintain full-stack systems that help organizations manage their workforce effectively.
-          </motion.p>
+          </p>
 
           {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex justify-center gap-4 mt-8"
-          >
-            <motion.a
+          <div className="flex justify-center gap-4 mt-8">
+            <a
               href="https://github.com/shubhrangshu"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
               className="group flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-200"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
             >
               <Github className="w-5 h-5 text-white" />
               <span className="text-white font-medium">GitHub</span>
-            </motion.a>
+            </a>
             
-            <motion.a
+            <a
               href="https://linkedin.com/in/shubhrangshu"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
               className="group flex items-center gap-2 px-6 py-3 bg-blue-600/20 backdrop-blur-sm rounded-full border border-blue-400/30 hover:bg-blue-600/30 hover:border-blue-400/50 transition-all duration-200"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
             >
               <Linkedin className="w-5 h-5 text-blue-400" />
               <span className="text-blue-400 font-medium">LinkedIn</span>
-            </motion.a>
-          </motion.div>
+            </a>
+          </div>
 
-
-        </motion.div>
+        </div>
       </div>
     </section>
   );
